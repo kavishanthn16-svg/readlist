@@ -6,7 +6,7 @@ export type RootStackParamList = {
 };
 
 export type AuthStackParamList = {
-  Login: undefined;
+  Login: { registrationMessage?: string } | undefined;
   Register: undefined;
 };
 
