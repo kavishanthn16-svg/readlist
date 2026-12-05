@@ -1,16 +1,19 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '../../../components/Button';
 import { TextField } from '../../../components/TextField';
 import { useTheme } from '../../../theme/ThemeProvider';
-import type { AuthStackParamList } from '../../../app/navigation/types';
+import type { AuthStackParamList, RootStackParamList } from '../../../app/navigation/types';
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'Login'>;
 
 export default function LoginScreen({ navigation }: Props) {
   const { colors, spacing, typography } = useTheme();
+  const rootNavigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]}>
@@ -32,6 +35,16 @@ export default function LoginScreen({ navigation }: Props) {
           <View style={{ marginTop: spacing.lg }}>
             <Button title="Create an account" variant="secondary" onPress={() => navigation.navigate('Register')} />
           </View>
+          {__DEV__ ? (
+            <View style={{ marginTop: spacing.xxl }}>
+              <Button
+                title="Development preview: open main app"
+                variant="secondary"
+                onPress={() => rootNavigation.navigate('Main')}
+                accessibilityHint="Development-only navigation preview"
+              />
+            </View>
+          ) : null}
         </View>
       </View>
     </SafeAreaView>
