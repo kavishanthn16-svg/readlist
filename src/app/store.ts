@@ -1,8 +1,15 @@
 import { configureStore } from '@reduxjs/toolkit';
 
-// Feature reducers will be registered here as they are implemented.
+import authReducer from '../features/auth/authSlice';
+import { authApi } from '../features/auth/authApi';
+
 export const store = configureStore({
-  reducer: {},
+  reducer: {
+    auth: authReducer,
+    [authApi.reducerPath]: authApi.reducer,
+  },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(authApi.middleware),
 });
 
 export type RootState = ReturnType<typeof store.getState>;
