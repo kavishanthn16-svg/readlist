@@ -1,23 +1,29 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useCallback } from 'react';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Button } from '../../../components/Button';
 import type { HomeStackParamList } from '../../../app/navigation/types';
 import { useAppDispatch, useAppSelector } from '../../../app/hooks';
+import { Button } from '../../../components/Button';
+import { EmptyView, ErrorView, LoadingView } from '../../../components/StateViews';
+import { useTheme } from '../../../theme/ThemeProvider';
 import { authApi } from '../../auth/authApi';
 import { logout } from '../../auth/authSlice';
 import { clearToken } from '../../auth/tokenStorage';
-import { useTheme } from '../../../theme/ThemeProvider';
+import { useGetBooksQuery } from '../booksApi';
+import { BookCard } from '../components/BookCard';
+import type { Book } from '../types';
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'BookList'>;
 
 export default function BookListScreen({ navigation }: Props) {
-  const { colors, spacing, typography, radii } = useTheme();
+  const { colors, spacing, typography } = useTheme();
   const dispatch = useAppDispatch();
   const user = useAppSelector((state) => state.auth.user);
+  const { data = [], error, isFetching, isLoading, refetch } = useGetBooksQuery({ query: 'subject:fiction' });
 
-  async function handleLogout() {
+  const handleLogout = useCallback(async () => {
     try {
       await clearToken();
     } catch {
@@ -26,41 +32,53 @@ export default function BookListScreen({ navigation }: Props) {
 
     dispatch(logout());
     dispatch(authApi.util.resetApiState());
+  }, [dispatch]);
+
+  const openBook = useCallback((bookId: string) => {
+    navigation.navigate('BookDetails', { bookId });
+  }, [navigation]);
+
+  const renderBook = useCallback(({ item }: { item: Book }) => (
+    <BookCard book={item} onPress={openBook} />
+  ), [openBook]);
+
+  if (isLoading) {
+    return <LoadingView message="Finding books..." />;
+  }
+
+  if (error) {
+    return <ErrorView message="We couldn't load books right now." onRetry={refetch} />;
   }
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]}>
-      <View style={[styles.content, { padding: spacing.xxl }]}>
-        <Text style={[styles.title, { color: colors.text, fontSize: typography.fontSize.xxl, lineHeight: typography.lineHeight.xxl }]}>
-          Find your next read
-        </Text>
-        <Text style={[styles.message, { color: colors.textMuted, fontSize: typography.fontSize.md, lineHeight: typography.lineHeight.md, marginTop: spacing.sm }]}>
-          Your book discovery space is ready. API-powered browsing will be added next.
-        </Text>
-        <View style={[styles.profile, { backgroundColor: colors.surface, borderColor: colors.border, borderRadius: radii.lg, marginTop: spacing.xxl, padding: spacing.lg }]}>
-          <Text style={[styles.profileTitle, { color: colors.text, fontSize: typography.fontSize.lg, lineHeight: typography.lineHeight.lg }]}>Hi, {user?.firstName ?? 'Reader'}</Text>
-          <Text style={[styles.profileMessage, { color: colors.textMuted, fontSize: typography.fontSize.sm, lineHeight: typography.lineHeight.sm, marginTop: spacing.xs }]}>Profile</Text>
-          <View style={{ marginTop: spacing.md }}>
-            <Button title="Log out" variant="secondary" onPress={handleLogout} />
+      <FlatList
+        contentContainerStyle={{ padding: spacing.lg }}
+        data={data}
+        keyExtractor={(book) => book.id}
+        ListEmptyComponent={<EmptyView message="No books were found. Try again in a moment." />}
+        ListHeaderComponent={(
+          <View style={{ marginBottom: spacing.lg }}>
+            <View style={styles.headerRow}>
+              <View style={styles.headerText}>
+                <Text style={{ color: colors.text, fontSize: typography.fontSize.xxl, fontWeight: typography.fontWeight.bold, lineHeight: typography.lineHeight.xxl }}>Discover books</Text>
+                <Text style={{ color: colors.textMuted, fontSize: typography.fontSize.sm, lineHeight: typography.lineHeight.sm, marginTop: spacing.xs }}>Hi, {user?.firstName ?? 'Reader'}</Text>
+              </View>
+              <Button title="Log out" onPress={handleLogout} variant="secondary" />
+            </View>
           </View>
-        </View>
-        <View style={{ marginTop: spacing.xxl }}>
-          <Button
-            title="Open Sample Book"
-            onPress={() => navigation.navigate('BookDetails', { bookId: 'OL45804W' })}
-          />
-        </View>
-      </View>
+        )}
+        onRefresh={refetch}
+        refreshing={isFetching}
+        renderItem={renderBook}
+        showsVerticalScrollIndicator={false}
+      />
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1 },
-  content: { flex: 1, justifyContent: 'center' },
-  title: { fontWeight: '700' },
-  message: { maxWidth: 360 },
-  profile: { borderWidth: 1 },
-  profileTitle: { fontWeight: '700' },
-  profileMessage: {},
+  headerRow: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
+  headerText: { flex: 1 },
 });
