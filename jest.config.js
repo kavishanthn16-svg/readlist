@@ -3,6 +3,7 @@ module.exports = {
   moduleNameMapper: {
     '\\.(ttf)$': '<rootDir>/__mocks__/fontMock.js',
     '^react-native-keychain$': '<rootDir>/__mocks__/react-native-keychain.js',
+    '^react-native-mmkv$': '<rootDir>/__mocks__/react-native-mmkv.js',
   },
   transformIgnorePatterns: [
     'node_modules/(?!((jest-)?react-native|@react-native(-community)?|@react-navigation|@react-native-vector-icons|react-redux|@reduxjs|immer|reselect)/)',
