@@ -3,6 +3,8 @@ import React, { memo, useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useTheme } from '../../../theme/ThemeProvider';
+import { useAppDispatch, useAppSelector } from '../../../app/hooks';
+import { add, remove, selectIsFavourite } from '../../favourites/favouritesSlice';
 import { getBookCoverUrl } from '../cover';
 import type { Book } from '../types';
 
@@ -32,6 +34,8 @@ function BookCover({ book }: { book: Book }) {
 
 function BookCardComponent({ book, onPress }: BookCardProps) {
   const { colors, radii, spacing, typography } = useTheme();
+  const dispatch = useAppDispatch();
+  const isFavourite = useAppSelector(selectIsFavourite(book.id));
   const authorText = book.authors.length > 0 ? book.authors.join(', ') : 'Unknown author';
   const yearText = book.year ? String(book.year) : 'Publication year unavailable';
 
@@ -48,6 +52,18 @@ function BookCardComponent({ book, onPress }: BookCardProps) {
         <Text numberOfLines={2} style={{ color: colors.textMuted, fontSize: typography.fontSize.sm, lineHeight: typography.lineHeight.sm, marginTop: spacing.xs }}>{authorText}</Text>
         <Text style={{ color: colors.textMuted, fontSize: typography.fontSize.xs, lineHeight: typography.lineHeight.xs, marginTop: spacing.sm }}>{yearText}</Text>
       </View>
+      <Pressable
+        accessibilityLabel={isFavourite ? `Remove ${book.title} from favourites` : `Add ${book.title} to favourites`}
+        accessibilityRole="button"
+        hitSlop={4}
+        onPress={(event) => {
+          event.stopPropagation();
+          dispatch(isFavourite ? remove(book.id) : add(book));
+        }}
+        style={({ pressed }) => [styles.favouriteButton, { opacity: pressed ? 0.65 : 1 }]}
+      >
+        <Feather color={isFavourite ? colors.primary : colors.textMuted} name="heart" size={22} />
+      </Pressable>
       <Feather color={colors.textMuted} name="chevron-right" size={20} />
     </Pressable>
   );
@@ -60,4 +76,5 @@ const styles = StyleSheet.create({
   cover: { height: 88, width: 60 },
   coverPlaceholder: { alignItems: 'center', justifyContent: 'center' },
   details: { flex: 1 },
+  favouriteButton: { alignItems: 'center', justifyContent: 'center', minHeight: 48, minWidth: 48 },
 });
