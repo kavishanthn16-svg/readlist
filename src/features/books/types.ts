@@ -5,3 +5,9 @@ export interface Book {
   coverId?: number;
   year?: number;
 }
+
+export interface BookDetails extends Book {
+  description?: string;
+  subjects: string[];
+  firstPublishDate?: string;
+}
