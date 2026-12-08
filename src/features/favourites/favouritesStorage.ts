@@ -1,9 +1,7 @@
-import { createMMKV } from 'react-native-mmkv';
-
 import type { FavouriteBook } from './favouritesSlice';
+import { appStorage } from '../../services/mmkvStorage';
 
 const FAVOURITES_KEY = 'readlist.favourites';
-const storage = createMMKV({ id: 'readlist-favourites' });
 
 function isFavouriteBook(value: unknown): value is FavouriteBook {
   if (typeof value !== 'object' || value === null) return false;
@@ -13,7 +11,7 @@ function isFavouriteBook(value: unknown): value is FavouriteBook {
 
 export function saveFavourites(favourites: FavouriteBook[]): void {
   try {
-    storage.set(FAVOURITES_KEY, JSON.stringify(favourites.filter(isFavouriteBook)));
+    appStorage.set(FAVOURITES_KEY, JSON.stringify(favourites.filter(isFavouriteBook)));
   } catch {
     // Persistence failure must not prevent in-memory favourites from working.
   }
@@ -21,7 +19,7 @@ export function saveFavourites(favourites: FavouriteBook[]): void {
 
 export function loadFavourites(): FavouriteBook[] {
   try {
-    const raw = storage.getString(FAVOURITES_KEY);
+    const raw = appStorage.getString(FAVOURITES_KEY);
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed.filter(isFavouriteBook) : [];
@@ -32,7 +30,7 @@ export function loadFavourites(): FavouriteBook[] {
 
 export function clearFavourites(): void {
   try {
-    storage.remove(FAVOURITES_KEY);
+    appStorage.remove(FAVOURITES_KEY);
   } catch {
     // Clearing storage is best effort and does not change Redux state.
   }
