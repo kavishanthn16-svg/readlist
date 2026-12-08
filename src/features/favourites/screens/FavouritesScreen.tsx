@@ -3,6 +3,7 @@ import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useTheme } from '../../../theme/ThemeProvider';
+import { OfflineBanner } from '../../network/OfflineBanner';
 import { useAppSelector } from '../../../app/hooks';
 import { BookCard } from '../../books/components/BookCard';
 import type { TabParamList } from '../../../app/navigation/types';
@@ -16,6 +17,7 @@ export default function FavouritesScreen({ navigation }: Props) {
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]}>
+      <OfflineBanner />
       <FlatList<FavouriteBook>
         contentContainerStyle={[styles.content, { padding: spacing.lg }]}
         data={favourites}

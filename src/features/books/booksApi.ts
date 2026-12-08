@@ -2,6 +2,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 import { mapSearchResponseToBooks, mapWorkResponseToBookDetails, type OpenLibrarySearchResponse, type OpenLibraryWorkResponse } from './mappers';
 import type { Book, BookDetails } from './types';
+import { saveDetails, saveList } from './cache';
 
 export interface GetBooksRequest {
   query?: string;
@@ -22,6 +23,15 @@ export const booksApi = createApi({
       }),
       transformResponse: (response: OpenLibrarySearchResponse) =>
         mapSearchResponseToBooks(response),
+      onQueryStarted: async (arg, { queryFulfilled }) => {
+        try {
+          const { data } = await queryFulfilled;
+          const queryKey = arg?.query ?? 'subject:fiction';
+          saveList(queryKey, data, Date.now());
+        } catch {
+          // Failed requests must not replace a valid cache entry.
+        }
+      },
     }),
     getBookById: builder.query<BookDetails, string>({
       async queryFn(bookId, _api, _extraOptions, fetchWithBQ) {
@@ -43,6 +53,14 @@ export const booksApi = createApi({
         });
 
         return { data: mapWorkResponseToBookDetails(work, authorNames) };
+      },
+      onQueryStarted: async (id, { queryFulfilled }) => {
+        try {
+          const { data } = await queryFulfilled;
+          saveDetails(id, data, Date.now());
+        } catch {
+          // Failed requests must not replace a valid cache entry.
+        }
       },
     }),
   }),
