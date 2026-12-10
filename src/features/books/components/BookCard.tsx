@@ -21,7 +21,7 @@ function BookCover({ book }: { book: Book }) {
   if (!coverUrl || hasImageError) {
     return (
       <View accessibilityLabel="Book cover unavailable" style={[styles.cover, styles.coverPlaceholder, { backgroundColor: colors.primaryMuted, borderRadius: radii.sm }]}>
-        <Feather color={colors.primary} name="book-open" size={28} />
+        <Feather accessible={false} color={colors.primary} name="book-open" size={28} />
         <Text style={{ color: colors.primary, marginTop: spacing.xs }}>No cover</Text>
       </View>
     );
@@ -55,6 +55,7 @@ function BookCardComponent({ book, onPress }: BookCardProps) {
       <Pressable
         accessibilityLabel={isFavourite ? `Remove ${book.title} from favourites` : `Add ${book.title} to favourites`}
         accessibilityRole="button"
+        accessibilityState={{ checked: isFavourite }}
         hitSlop={4}
         onPress={(event) => {
           event.stopPropagation();
@@ -64,7 +65,7 @@ function BookCardComponent({ book, onPress }: BookCardProps) {
       >
         <Feather color={isFavourite ? colors.primary : colors.textMuted} name="heart" size={22} />
       </Pressable>
-      <Feather color={colors.textMuted} name="chevron-right" size={20} />
+      <Feather accessible={false} color={colors.textMuted} name="chevron-right" size={20} />
     </Pressable>
   );
 }

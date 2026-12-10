@@ -12,7 +12,7 @@ export function OfflineBanner() {
 
   return (
     <View accessibilityLiveRegion="polite" accessibilityRole="alert" style={[styles.container, { backgroundColor: colors.errorBackground, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm }]}>
-      <Feather accessibilityLabel="Offline" color={colors.error} name="wifi-off" size={18} />
+      <Feather accessible={false} color={colors.error} name="wifi-off" size={18} />
       <Text style={{ color: colors.error, fontSize: typography.fontSize.sm, lineHeight: typography.lineHeight.sm, marginLeft: spacing.sm }}>
         You're offline – showing saved data
       </Text>
