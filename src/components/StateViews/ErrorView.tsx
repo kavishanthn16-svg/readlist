@@ -26,7 +26,7 @@ export function ErrorView({
   }).message;
 
   return (
-    <View accessibilityLiveRegion="assertive" style={styles.container}>
+    <View accessibilityLiveRegion="assertive" style={[styles.container, { padding: spacing.lg }]}>
       <Text style={messageStyle}>{message}</Text>
       {onRetry ? (
         <Pressable
@@ -65,6 +65,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     minHeight: 120,
-    padding: 24,
   },
 });

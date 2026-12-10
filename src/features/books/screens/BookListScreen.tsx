@@ -94,7 +94,7 @@ export default function BookListScreen({ navigation }: Props) {
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1 },
-  headerRow: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
-  headerText: { flex: 1 },
+  headerRow: { alignItems: 'flex-start', flexDirection: 'row', justifyContent: 'space-between' },
+  headerText: { flex: 1, minWidth: 0 },
   headerActions: { alignItems: 'flex-end', gap: 8 },
 });
