@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { HomeStackParamList } from '../../../app/navigation/types';
 import { useAppDispatch, useAppSelector } from '../../../app/hooks';
 import { Button } from '../../../components/Button';
+import { ThemeToggle } from '../../../components/ThemeToggle/ThemeToggle';
 import { EmptyView, ErrorView, LoadingView } from '../../../components/StateViews';
 import { OfflineBanner } from '../../network/OfflineBanner';
 import { useNetworkStatus } from '../../network/useNetworkStatus';
@@ -75,6 +76,7 @@ export default function BookListScreen({ navigation }: Props) {
                 {display.source === 'cache' ? <Text style={{ color: colors.textMuted, fontSize: typography.fontSize.xs, lineHeight: typography.lineHeight.xs, marginTop: spacing.xs }}>Showing saved data · updated {formatSavedAt(display.savedAt)}</Text> : null}
               </View>
               <View style={styles.headerActions}>
+                <ThemeToggle />
                 {error && !isOffline ? <Button title="Retry" onPress={refetch} variant="secondary" /> : null}
                 <Button title="Log out" onPress={handleLogout} variant="secondary" />
               </View>
