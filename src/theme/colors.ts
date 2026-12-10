@@ -17,4 +17,23 @@ export const lightColors = {
   overlay: 'rgba(15, 23, 42, 0.45)',
 } as const;
 
-export type ThemeColors = typeof lightColors;
+export const darkColors = {
+  primary: '#60A5FA',
+  primaryPressed: '#93C5FD',
+  primaryMuted: '#1E3A5F',
+  background: '#0F172A',
+  surface: '#1E293B',
+  surfaceMuted: '#334155',
+  text: '#F8FAFC',
+  textMuted: '#CBD5E1',
+  textOnPrimary: '#0F172A',
+  border: '#475569',
+  borderStrong: '#64748B',
+  error: '#FCA5A5',
+  errorBackground: '#451A1A',
+  success: '#86EFAC',
+  successBackground: '#143522',
+  overlay: 'rgba(2, 6, 23, 0.7)',
+} as const;
+
+export type ThemeColors = Record<keyof typeof lightColors, string>;
