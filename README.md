@@ -148,11 +148,6 @@ The repository contains deterministic unit coverage for these decisions. The Day
 - I used feature folders and typed navigation parameters so auth, books, favourites, and network behavior can evolve independently without losing compile-time route safety.
 - I kept the cache deliberately small and versioned: list entries are keyed by query and details entries by work ID, with validation rejecting malformed or corrupted data.
 
-## APIs and attribution
-
-- [Open Library](https://openlibrary.org/) supplies book search and work details.
-- [DummyJSON](https://dummyjson.com/) supplies sample authentication responses and simulated user registration.
-
 ## Demo and release links
 
 - Demo video: pending recording; no URL has been invented.
