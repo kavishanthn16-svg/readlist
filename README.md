@@ -2,9 +2,9 @@
 
 ReadList is a React Native CLI and TypeScript application for discovering books and keeping a personal reading list. Its distinctive feature is an offline-first experience: successful book responses, book details, and useful favourite snapshots are retained locally so previously viewed content remains useful when connectivity is unavailable.
 
-## Current documentation status
+## Documentation status
 
-The documentation and demo materials are complete. Genuine emulator screenshots are not included yet because the Pixel 6 emulator currently stalls during session restoration and has produced Android System UI “isn't responding” dialogs. No illustrative or fabricated images are used. The screenshot capture procedure is documented in [`docs/demo/demo-shot-list.md`](docs/demo/demo-shot-list.md).
+This repository includes genuine Pixel 6 emulator screenshots captured from the application. The screenshot files are published below; no illustrative or fabricated images are used.
 
 ## Features
 
@@ -22,16 +22,31 @@ The documentation and demo materials are complete. Genuine emulator screenshots 
 
 ## Screenshots
 
-The required screenshot filenames are reserved for genuine captures from the Pixel 6 emulator:
+The following genuine emulator captures show the principal application states:
 
-| Screen | Expected file | Status |
-| --- | --- | --- |
-| Login | `docs/screenshots/login.png` | Pending emulator recovery |
-| Home book list | `docs/screenshots/home.png` | Pending emulator recovery |
-| Book details | `docs/screenshots/book-details.png` | Pending emulator recovery |
-| Favourites | `docs/screenshots/favourites.png` | Pending emulator recovery |
-| Offline home | `docs/screenshots/offline-home.png` | Pending genuine offline run |
-| Dark mode | `docs/screenshots/dark-mode.png` | Pending emulator recovery |
+### Login
+
+![Login screen](docs/screenshots/login.png)
+
+### Home / book list
+
+![Home book list](docs/screenshots/home.png)
+
+### Book details
+
+![Book details](docs/screenshots/book-details.png)
+
+### Favourites
+
+![Favourites](docs/screenshots/favourites.png)
+
+### Offline-first: cached content and offline banner
+
+![Offline home with cached content and offline banner](docs/screenshots/offline-home.png)
+
+### Dark mode
+
+![Dark mode book list](docs/screenshots/dark-mode.png)
 
 ## Technology stack
 
@@ -141,8 +156,8 @@ The repository contains deterministic unit coverage for these decisions. The Day
 ## Demo and release links
 
 - Demo video: pending recording; no URL has been invented.
-- Release APK: pending verified release build and upload; no URL has been invented.
+- Release APK: no verified release APK is published. The existing Android artifact is debug-signed and is not presented as a production release.
 
 ## Verification snapshot
 
-The latest application test baseline is 11 Jest suites and 42 passing tests, with ESLint and TypeScript checks passing on the documentation starting point. A debug Android build also completed when the existing extracted Gradle distribution was invoked directly; the wrapper itself still reports a permission error on its `.zip.lck` path. See [`AI_USAGE.md`](AI_USAGE.md) and the demo materials for verification boundaries.
+The latest verified application test result is 11 Jest suites and 42 passing tests from `npm.cmd test -- --runInBand`. ESLint and TypeScript checks were part of the development verification recorded in [`AI_USAGE.md`](AI_USAGE.md). Manual full-termination persistence and offline acceptance cycles remain unverified and are not represented as passed acceptance tests.
